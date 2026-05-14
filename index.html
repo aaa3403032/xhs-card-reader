@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CardIt · 文章卡片化</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1f1b16;
+        --muted: #6a6259;
+        --paper: #faf6f0;
+        --panel: #fffaf4;
+        --line: #e8dfd2;
+        --orange: #e8743d;
+        --green: #315f50;
+        --rose: #d85068;
+        --blue: #2e6fb5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      main {
+        width: min(1040px, calc(100vw - 40px));
+        margin: 0 auto;
+        padding: 56px 0 64px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 40px;
+        align-items: center;
+        min-height: 72vh;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+
+      .brand img {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        box-shadow: 0 10px 24px rgba(31, 27, 22, 0.12);
+      }
+
+      .brand span {
+        font-weight: 700;
+        color: var(--green);
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 680px;
+        font-size: clamp(42px, 7vw, 82px);
+        line-height: 0.96;
+        letter-spacing: 0;
+      }
+
+      .summary {
+        margin: 24px 0 0;
+        max-width: 620px;
+        color: var(--muted);
+        font-size: 20px;
+        line-height: 1.7;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        text-decoration: none;
+        background: var(--panel);
+        font-weight: 700;
+      }
+
+      .button.primary {
+        background: var(--orange);
+        color: white;
+        border-color: var(--orange);
+      }
+
+      .preview {
+        position: relative;
+        aspect-ratio: 4 / 5;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        padding: 28px;
+        box-shadow: 0 20px 60px rgba(31, 27, 22, 0.1);
+      }
+
+      .card {
+        height: 100%;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #fff;
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .tag {
+        color: var(--orange);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .card h2 {
+        margin: 16px 0 0;
+        font-size: 36px;
+        line-height: 1.16;
+        letter-spacing: 0;
+      }
+
+      .stripes {
+        display: grid;
+        gap: 10px;
+      }
+
+      .stripe {
+        height: 12px;
+        border-radius: 999px;
+      }
+
+      .stripe:nth-child(1) { background: var(--green); width: 80%; }
+      .stripe:nth-child(2) { background: var(--rose); width: 62%; }
+      .stripe:nth-child(3) { background: var(--blue); width: 72%; }
+
+      .section {
+        border-top: 1px solid var(--line);
+        padding-top: 30px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .item {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+      }
+
+      .item strong {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .item p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 760px) {
+        main {
+          width: min(100vw - 28px, 520px);
+          padding-top: 28px;
+        }
+
+        .hero,
+        .section {
+          grid-template-columns: 1fr;
+        }
+
+        .preview {
+          min-height: 420px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="brand">
+            <img src="dist/icons/icon128.png" alt="CardIt 图标" />
+            <span>CardIt · 文章卡片化</span>
+          </div>
+          <h1>把长文章压成小红书知识卡片</h1>
+          <p class="summary">浏览器扩展，读取当前文章页，调用你配置的 AI 服务生成结构化卡片，并导出可直接发布的 PNG 图片包。</p>
+          <div class="actions">
+            <a class="button primary" href="dist/manifest.json">查看扩展清单</a>
+            <a class="button" href="docs/privacy.md">隐私说明</a>
+            <a class="button" href="README.md">安装教程</a>
+          </div>
+        </div>
+        <div class="preview" aria-label="卡片预览">
+          <div class="card">
+            <div>
+              <div class="tag">ARTICLE TO CARDS</div>
+              <h2>观点、案例、金句，一键拆成图文笔记</h2>
+            </div>
+            <div class="stripes">
+              <div class="stripe"></div>
+              <div class="stripe"></div>
+              <div class="stripe"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="item">
+          <strong>提取正文</strong>
+          <p>在普通文章页点击扩展，自动识别标题、来源和正文。</p>
+        </div>
+        <div class="item">
+          <strong>生成卡片</strong>
+          <p>用 AI 生成封面、要点、图表结构和结尾引导。</p>
+        </div>
+        <div class="item">
+          <strong>导出图片</strong>
+          <p>选择比例和主题后，一键下载 PNG 图片 ZIP。</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

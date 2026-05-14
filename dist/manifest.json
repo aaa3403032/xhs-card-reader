@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "CardIt · 文章卡片化",
+  "short_name": "CardIt",
+  "version": "0.1.0",
+  "description": "一键把任意文章网页拆解为 4-9 张小红书风格的知识卡片，打包下载即发。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "CardIt · 把文章压成卡片"
+  },
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "options_page": "src/options/index.html",
+  "content_scripts": [
+    {
+      "js": [
+        "assets/inject.ts-Bq7q6-ZG.js"
+      ],
+      "matches": [
+        "http://cardit-never-match.invalid/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "resources": [
+        "src/preview/index.html",
+        "assets/*"
+      ],
+      "use_dynamic_url": false
+    },
+    {
+      "matches": [
+        "http://cardit-never-match.invalid/*"
+      ],
+      "resources": [
+        "assets/inject.ts-Bq7q6-ZG.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
